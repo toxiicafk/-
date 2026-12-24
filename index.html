@@ -1,0 +1,1729 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>बिहार शिक्षा पत्र संग्रह</title>
+    <style>
+        /* ==========================================
+           SELF-CONTAINED OFFLINE-SAFE CSS
+           No external CSS/Icon CDN required!
+           ========================================== */
+        :root {
+            --primary: #1e3a8a;
+            --primary-dark: #172554;
+            --primary-light: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #dc2626;
+            --success: #15803d;
+            --radius: 16px;
+            --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Mangal", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding-bottom: 96px; /* Space for fixed bottom nav */
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .app-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 60%, #172554 100%);
+            color: #ffffff;
+            padding: 14px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);
+        }
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            line-height: 1.25;
+        }
+        .brand-subtitle {
+            font-size: 11px;
+            color: #bfdbfe;
+            margin-top: 2px;
+        }
+
+        /* Desktop Nav */
+        .desk-nav {
+            display: none;
+            gap: 8px;
+        }
+        .desk-nav button {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+        .desk-nav button:hover,
+        .desk-nav button.active {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 14px 12px 24px;
+        }
+
+        .tab-section {
+            display: none;
+        }
+        .tab-section.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        .stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .stat-val {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        /* Search & Filters */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            pointer-events: none;
+            display: flex;
+        }
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 40px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text);
+            background: #f8fafc;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-input:focus {
+            border-color: var(--primary-light);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            display: none;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 4px;
+        }
+        .req { color: var(--danger); }
+
+        .input, .select, .textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+            background: #ffffff;
+            outline: none;
+        }
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+        }
+        .textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Toolbar Row */
+        .list-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 6px 4px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #475569;
+        }
+        .reset-link {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Letters Grid */
+        .letters-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .letter-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .letter-card:active {
+            transform: scale(0.99);
+        }
+        .letter-card:hover {
+            border-color: #93c5fd;
+        }
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: var(--primary);
+        }
+        .badge-date {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .badge-file {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .letter-subject {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.4;
+        }
+        .letter-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12px;
+            color: #475569;
+        }
+        .meta-pill {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .letter-desc {
+            font-size: 12.5px;
+            color: #64748b;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: #ffffff;
+            border: 2px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 36px 20px;
+            text-align: center;
+        }
+
+        /* Form Layout */
+        .form-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .form-header {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .form-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        /* OCR Box */
+        .ocr-box {
+            background: #eff6ff;
+            border: 2px dashed #60a5fa;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .ocr-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .file-preview {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow: hidden;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .file-thumb {
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            flex-shrink: 0;
+        }
+        .progress-wrap {
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+            transition: width 0.25s ease;
+        }
+        .ocr-note {
+            font-size: 11px;
+            color: #92400e;
+            background: #fef3c7;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 6px 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 11px 16px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.22);
+        }
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn-success {
+            background: var(--success);
+            color: #ffffff;
+        }
+        .btn-danger {
+            background: #fee2e2;
+            color: var(--danger);
+        }
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 11.5px;
+            border-radius: 8px;
+        }
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-row .btn-primary { flex: 1; }
+
+        /* Fixed Mobile Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            align-items: center;
+            z-index: 50;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #64748b;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            height: 100%;
+            padding: 6px 4px;
+        }
+        .nav-item.active {
+            color: var(--primary);
+        }
+        .nav-fab-wrap {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .nav-fab {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -24px;
+            margin-bottom: 2px;
+        }
+
+        /* Modals */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            z-index: 100;
+        }
+        .modal-backdrop.open {
+            display: flex;
+        }
+        .modal-box {
+            background: #ffffff;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 600px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+        .modal-header {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .modal-body {
+            padding: 16px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .modal-footer {
+            background: #f8fafc;
+            border-top: 1px solid var(--border);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 76px;
+            right: 12px;
+            left: 12px;
+            max-width: 340px;
+            margin-left: auto;
+            z-index: 120;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+        .toast {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: opacity 0.3s;
+        }
+        .toast.success { background: #15803d; }
+        .toast.error { background: #dc2626; }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        .icon-btn {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            padding: 4px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .backup-banner {
+            background: linear-gradient(135deg, #1e3a8a, #312e81);
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+        .upload-drop {
+            border: 2px dashed #f59e0b;
+            background: #fffbeb;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            display: block;
+        }
+
+        /* Responsive Desktop */
+        @media (min-width: 768px) {
+            body { padding-bottom: 24px; }
+            .desk-nav { display: flex; }
+            .bottom-nav { display: none; }
+            .stats-grid { grid-template-columns: repeat(4, 1fr); }
+            .filters-grid { grid-template-columns: repeat(3, 1fr); }
+            .form-row { grid-template-columns: repeat(2, 1fr); }
+            .letters-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            .letters-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <!-- Inline SVG Library Icon -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                        <path d="M8 7h8"/><path d="M8 11h6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-title">बिहार शिक्षा पत्र संग्रह</h1>
+                    <p class="brand-subtitle">उच्च माध्यमिक विद्यालय गौराचौकी, नाथनगर, भागलपुर</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desk-nav">
+                <button type="button" id="desk-nav-list" class="active" onclick="switchTab('list')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    पत्र सूची
+                </button>
+                <button type="button" id="desk-nav-add" onclick="openAddForm()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    नया पत्र जोड़ें
+                </button>
+                <button type="button" id="desk-nav-backup" onclick="switchTab('backup')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    बैकअप और शेयर
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- TAB 1: LETTER LIST -->
+        <section id="tab-list" class="tab-section active">
+            <!-- Stats -->
+            <div id="stats-grid" class="stats-grid"></div>
+
+            <!-- Search & Filters -->
+            <div class="card">
+                <div class="search-wrap">
+                    <span class="search-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    </span>
+                    <input type="text" id="search-input" class="search-input" placeholder="पत्रांक, विषय या विभाग खोजें...">
+                    <button type="button" id="clear-search-btn" class="clear-btn" onclick="clearSearch()" title="साफ़ करें">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                    </button>
+                </div>
+
+                <div class="filters-grid">
+                    <div>
+                        <label class="field-label" for="filter-dept">विभाग का स्तर</label>
+                        <select id="filter-dept" class="select">
+                            <option value="">सभी विभाग</option>
+                            <option value="शिक्षा विभाग (पटना/राज्य स्तर)">शिक्षा विभाग (पटना/राज्य स्तर)</option>
+                            <option value="जिला शिक्षा पदाधिकारी (भागलपुर)">जिला शिक्षा पदाधिकारी (भागलपुर)</option>
+                            <option value="प्रखंड शिक्षा पदाधिकारी (नाथनगर)">प्रखंड शिक्षा पदाधिकारी (नाथनगर)</option>
+                            <option value="उच्च माध्यमिक विद्यालय गौराचौकी">उच्च माध्यमिक विद्यालय गौराचौकी</option>
+                            <option value="अन्य">अन्य</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="filter-audience">किसके लिए है</label>
+                        <select id="filter-audience" class="select">
+                            <option value="">सभी के लिए</option>
+                            <option value="सभी शिक्षक">सभी शिक्षक</option>
+                            <option value="प्रधानाचार्य">प्रधानाचार्य</option>
+                            <option value="छात्र-छात्राएँ">छात्र-छात्राएँ</option>
+                            <option value="अभिभावक">अभिभावक</option>
+                            <option value="कार्यालय/लिपिक">कार्यालय/लिपिक</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="sort-by">क्रम (Sort)</label>
+                        <select id="sort-by" class="select">
+                            <option value="date-desc">नवीनतम पहले (दिनांक)</option>
+                            <option value="date-asc">पुराना पहले (दिनांक)</option>
+                            <option value="num-asc">पत्रांक अनुसार (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Count & Reset -->
+            <div class="list-toolbar">
+                <span id="result-count">कुल 0 पत्र</span>
+                <button type="button" id="reset-filters-btn" class="reset-link hidden" onclick="resetFilters()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                    फ़िल्टर हटाएँ
+                </button>
+            </div>
+
+            <!-- Letters Grid -->
+            <div id="letters-grid" class="letters-grid"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state hidden">
+                <div style="color:#3b82f6; margin-bottom:10px;">
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                </div>
+                <h3 style="font-size:16px; font-weight:700; margin-bottom:4px;">कोई पत्र नहीं मिला</h3>
+                <p style="font-size:13px; color:#64748b; margin-bottom:14px;">खोज शब्द बदलें या नया पत्र जोड़ें।</p>
+                <button type="button" class="btn btn-primary" onclick="openAddForm()">+ नया पत्र जोड़ें</button>
+            </div>
+        </section>
+
+        <!-- TAB 2: ADD / EDIT LETTER FORM -->
+        <section id="tab-add" class="tab-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2 id="form-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                        नया पत्र दर्ज करें
+                    </h2>
+                    <button type="button" class="icon-btn" onclick="switchTab('list')" title="बंद करें">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+
+                <form id="letter-form" class="form-body">
+                    <input type="hidden" id="letter-id">
+
+                    <!-- File Upload & On-Demand Offline OCR -->
+                    <div class="ocr-box">
+                        <div class="ocr-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+                            PDF / फ़ोटो अपलोड करें (ऑफ़लाइन OCR ऑटो-फिल)
+                        </div>
+                        <input type="file" id="input-file" accept="application/pdf,image/*" class="input" onchange="handleFileSelect(event)">
+
+                        <div id="file-preview-box" class="file-preview hidden">
+                            <div class="file-info">
+                                <img id="file-thumb" class="file-thumb hidden" alt="Thumb">
+                                <svg id="file-pdf-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                <span id="file-name-text" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+                            </div>
+                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                <button type="button" class="btn btn-sm" style="background:#dbeafe; color:#1e3a8a;" onclick="runAutoFillOCR()">पुनः OCR</button>
+                                <button type="button" class="btn btn-sm btn-danger" onclick="removeSelectedFile()">हटाएँ</button>
+                            </div>
+                        </div>
+
+                        <div id="ocr-progress-wrap" class="progress-wrap hidden">
+                            <div class="progress-top">
+                                <span id="ocr-status-text">OCR शुरू हो रहा है...</span>
+                                <span id="ocr-pct-text">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div id="ocr-progress-bar" class="progress-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <details id="ocr-raw-details" class="hidden" style="background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:8px;">
+                            <summary style="font-size:12px; font-weight:700; cursor:pointer; color:#1e3a8a;">निकाला गया पूरा टेक्स्ट देखें (Raw OCR Text)</summary>
+                            <textarea id="ocr-raw-text" readonly class="textarea" style="margin-top:8px; font-size:12px; background:#f8fafc;"></textarea>
+                        </details>
+
+                        <div class="ocr-note">
+                            <strong>ध्यान दें:</strong> OCR से भरी गई जानकारी को सेव करने से पहले एक बार ज़रूर जाँच लें।
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label class="field-label" for="input-number">पत्रांक (Letter No.) <span class="req">*</span></label>
+                            <input type="text" id="input-number" class="input" required placeholder="उदा. 1452/2026">
+                        </div>
+                        <div>
+                            <label class="field-label" for="input-date">दिनांक (Date) <span class="req">*</span></label>
+                            <input type="date" id="input-date" class="input" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="input-dept">जारी करने वाला विभाग <span class="req">*</span></label>
+                        <select id="input-dept" class="select" required>
+                            <option value="शिक्षा विभाग (पटना/राज्य स्तर)">शिक्षा विभाग (पटना/राज्य स्तर)</option>
+                            <option value="जिला शिक्षा पदाधिकारी (भागलपुर)">जिला शिक्षा पदाधिकारी (भागलपुर)</option>
+                            <option value="प्रखंड शिक्षा पदाधिकारी (नाथनगर)">प्रखंड शिक्षा पदाधिकारी (नाथनगर)</option>
+                            <option value="उच्च माध्यमिक विद्यालय गौराचौकी">उच्च माध्यमिक विद्यालय गौराचौकी</option>
+                            <option value="अन्य">अन्य</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="input-subject">पत्र का विषय <span class="req">*</span></label>
+                        <input type="text" id="input-subject" class="input" required placeholder="पत्र का संक्षिप्त और स्पष्ट विषय लिखें...">
+                    </div>
+
+                    <div class="form-row">
+                        <div>
+                            <label class="field-label" for="input-audience">किसके लिए है <span class="req">*</span></label>
+                            <select id="input-audience" class="select" required>
+                                <option value="सभी शिक्षक">सभी शिक्षक</option>
+                                <option value="प्रधानाचार्य">प्रधानाचार्य</option>
+                                <option value="छात्र-छात्राएँ">छात्र-छात्राएँ</option>
+                                <option value="अभिभावक">अभिभावक</option>
+                                <option value="कार्यालय/लिपिक">कार्यालय/लिपिक</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label" for="input-tags">श्रेणी / टैग (वैकल्पिक)</label>
+                            <input type="text" id="input-tags" class="input" placeholder="उदा. उपस्थिति, परीक्षा, अवकाश">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="field-label" for="input-description">विवरण / मुख्य बिंदु</label>
+                        <textarea id="input-description" class="textarea" placeholder="पत्र के मुख्य निर्देश या महत्वपूर्ण बातें यहाँ लिखें..."></textarea>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                            पत्र सुरक्षित करें
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="switchTab('list')">रद्द करें</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 3: BACKUP & SHARE -->
+        <section id="tab-backup" class="tab-section">
+            <div style="max-width:680px; margin:0 auto;">
+                <div class="backup-banner">
+                    <h2 style="font-size:18px; font-weight:800; margin-bottom:6px;">पूरा डेटा और PDF दूसरे मोबाइल में भेजें</h2>
+                    <p style="font-size:13px; color:#dbeafe; line-height:1.6;">
+                        यहाँ से आपके सभी पत्र, उनकी जानकारी और सभी संलग्न PDF/फ़ोटो एक ही बैकअप फ़ाइल (<strong>.json</strong>) में पैक हो जाती हैं। इसे WhatsApp या Telegram से किसी भी अन्य मोबाइल में भेजकर वहाँ <strong>बैकअप से डेटा लाएँ</strong> चुनें।
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size:15px; font-weight:700; margin-bottom:4px;">1. बैकअप डाउनलोड / शेयर करें</h3>
+                    <p style="font-size:12.5px; color:#64748b; margin-bottom:12px;">सभी पत्र और PDF फ़ाइलें एक साथ सुरक्षित करें।</p>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-success" style="flex:1;" onclick="exportFullBackup(false)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            बैकअप डाउनलोड करें
+                        </button>
+                        <button type="button" class="btn btn-primary" style="flex:1;" onclick="exportFullBackup(true)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            WhatsApp / शेयर करें
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size:15px; font-weight:700; margin-bottom:4px;">2. बैकअप फ़ाइल से डेटा लाएँ (Import)</h3>
+                    <p style="font-size:12.5px; color:#64748b; margin-bottom:12px;">दूसरे मोबाइल से मिली <strong>.json</strong> फ़ाइल चुनें।</p>
+                    <label class="upload-drop">
+                        <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" onchange="importFullBackup(event)">
+                        <div style="color:#d97706; margin-bottom:6px;">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </div>
+                        <div style="font-size:14px; font-weight:700; color:#78350f;">बैकअप फ़ाइल (.json) चुनने के लिए टैप करें</div>
+                        <div style="font-size:11.5px; color:#92400e; margin-top:2px;">पुराने पत्र सुरक्षित रहेंगे और नए पत्र इसमें जुड़ जाएँगे।</div>
+                    </label>
+                    <div id="import-status" class="hidden" style="margin-top:10px; font-size:13px; font-weight:700; text-align:center; color:#1e3a8a;"></div>
+                </div>
+
+                <div class="card" style="display:flex; justify-content:space-between; align-items:center; font-size:12.5px; background:#f8fafc;">
+                    <span id="storage-engine-badge">स्टोरेज: तैयार</span>
+                    <strong id="backup-count-text">0 पत्र</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Fixed Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
+        <button type="button" id="mob-nav-list" class="nav-item active" onclick="switchTab('list')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>पत्र सूची</span>
+        </button>
+
+        <button type="button" id="mob-nav-add" class="nav-item nav-fab-wrap" onclick="openAddForm()">
+            <span class="nav-fab">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </span>
+            <span>नया पत्र</span>
+        </button>
+
+        <button type="button" id="mob-nav-backup" class="nav-item" onclick="switchTab('backup')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>बैकअप/शेयर</span>
+        </button>
+    </nav>
+
+    <!-- Letter Detail Modal -->
+    <div id="detail-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <span id="modal-dept-badge" style="font-size:11.5px; font-weight:700; background:#f59e0b; color:#172554; padding:4px 10px; border-radius:999px;"></span>
+                <button type="button" class="icon-btn" onclick="closeDetailModal()">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" id="modal-delete-btn" class="btn btn-sm btn-danger">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                    हटाएँ
+                </button>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" id="modal-edit-btn" class="btn btn-sm" style="background:#dbeafe; color:#1e3a8a;">संपादित करें</button>
+                    <button type="button" class="btn btn-sm btn-secondary" onclick="closeDetailModal()">बंद करें</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div id="confirm-modal" class="modal-backdrop">
+        <div class="modal-box" style="max-width:340px; text-align:center; padding:20px;">
+            <h3 style="font-size:16px; font-weight:800; margin-bottom:6px;">क्या आप इस पत्र को हटाना चाहते हैं?</h3>
+            <p style="font-size:13px; color:#64748b; margin-bottom:16px;">हटाने के बाद यह पत्र और इसकी संलग्न फ़ाइल वापस नहीं आ सकेगी।</p>
+            <div class="btn-row">
+                <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeConfirmModal()">नहीं</button>
+                <button type="button" class="btn btn-danger" style="flex:1;" id="confirm-delete-btn">हाँ, हटाएँ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           1. PRE-LOADED SAMPLE LETTERS (Instant Load)
+           ========================================== */
+        const SAMPLE_LETTERS = [
+            {
+                id: 'sample-1',
+                letterNo: 'पटना/मा.शि.-1042',
+                date: '2026-12-20',
+                dept: 'शिक्षा विभाग (पटना/राज्य स्तर)',
+                subject: 'सभी माध्यमिक विद्यालयों में शिक्षकों एवं छात्रों की ई-शिक्षाकोष उपस्थिति सुनिश्चित करने के संबंध में',
+                audience: 'सभी शिक्षक',
+                tags: 'उपस्थिति, ई-शिक्षाकोष',
+                description: 'सभी शिक्षकों को प्रतिदिन समय से विद्यालय आगमन और प्रस्थान की ऑनलाइन उपस्थिति ई-शिक्षाकोष पोर्टल पर दर्ज करना अनिवार्य है।',
+                file: null
+            },
+            {
+                id: 'sample-2',
+                letterNo: 'DEO/भागलपुर-518',
+                date: '2026-12-18',
+                dept: 'जिला शिक्षा पदाधिकारी (भागलपुर)',
+                subject: 'आगामी अर्द्धवार्षिक मूल्यांकन एवं बोर्ड परीक्षा की तैयारी की समीक्षा बैठक',
+                audience: 'प्रधानाचार्य',
+                tags: 'परीक्षा, बैठक',
+                description: 'जिले के सभी उच्च माध्यमिक विद्यालयों के प्रधानाचार्य दिनांक 28 दिसंबर तक प्रश्नपत्र वितरण एवं कक्ष व्यवस्था की रिपोर्ट समर्पित करें।',
+                file: null
+            },
+            {
+                id: 'sample-3',
+                letterNo: 'BEO/नाथनगर-214',
+                date: '2026-12-15',
+                dept: 'प्रखंड शिक्षा पदाधिकारी (नाथनगर)',
+                subject: 'विद्यालय में शीतकालीन स्वच्छता एवं छात्र सुरक्षा दिशा-निर्देश',
+                audience: 'छात्र-छात्राएँ',
+                tags: 'सुरक्षा, स्वच्छता',
+                description: 'सभी विद्यालयों में पेयजल, शौचालय की स्वच्छता तथा ठंड से बचाव के लिए आवश्यक सावधानी बरतने का निर्देश दिया जाता है।',
+                file: null
+            }
+        ];
+
+        /* ==========================================
+           2. ROCK-SOLID STORAGE LAYER
+           IndexedDB (with 1.5s timeout) -> localStorage -> In-Memory
+           ========================================== */
+        const DB_NAME = 'BiharPatraDB_v2';
+        const STORE_NAME = 'letters';
+        const LS_KEY = 'bihar_patra_sangrah_backup_v2';
+
+        let allLetters = [...SAMPLE_LETTERS]; // Immediately available (never blank/stuck)
+        let currentSelectedFile = null;
+        let letterToDeleteId = null;
+        let idbInstance = null;
+        let storageMode = 'मेमोरी';
+
+        function openIDBWithTimeout(timeoutMs = 1500) {
+            return new Promise((resolve) => {
+                if (!window.indexedDB) return resolve(null);
+                let settled = false;
+                const timer = setTimeout(() => {
+                    if (!settled) { settled = true; resolve(null); }
+                }, timeoutMs);
+
+                try {
+                    const req = indexedDB.open(DB_NAME, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(STORE_NAME)) {
+                            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                        }
+                    };
+                    req.onsuccess = (e) => {
+                        if (!settled) {
+                            settled = true;
+                            clearTimeout(timer);
+                            resolve(e.target.result);
+                        }
+                    };
+                    req.onerror = () => {
+                        if (!settled) { settled = true; clearTimeout(timer); resolve(null); }
+                    };
+                } catch (err) {
+                    if (!settled) { settled = true; clearTimeout(timer); resolve(null); }
+                }
+            });
+        }
+
+        function idbGetAll(db) {
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(STORE_NAME, 'readonly');
+                    const req = tx.objectStore(STORE_NAME).getAll();
+                    req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+                    req.onerror = () => resolve(null);
+                } catch (err) { resolve(null); }
+            });
+        }
+
+        function idbPut(db, item) {
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).put(item);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (err) { resolve(false); }
+            });
+        }
+
+        function idbDelete(db, id) {
+            return new Promise((resolve) => {
+                try {
+                    const tx = db.transaction(STORE_NAME, 'readwrite');
+                    tx.objectStore(STORE_NAME).delete(id);
+                    tx.oncomplete = () => resolve(true);
+                    tx.onerror = () => resolve(false);
+                } catch (err) { resolve(false); }
+            });
+        }
+
+        function saveToLocalStorage(data) {
+            try {
+                localStorage.setItem(LS_KEY, JSON.stringify(data));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LS_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function saveLetterToStore(item) {
+            if (idbInstance) {
+                await idbPut(idbInstance, item);
+            }
+            saveToLocalStorage(allLetters);
+        }
+
+        async function deleteLetterFromStore(id) {
+            if (idbInstance) {
+                await idbDelete(idbInstance, id);
+            }
+            saveToLocalStorage(allLetters);
+        }
+
+        async function initStorage() {
+            // Step 1: Render immediately with localStorage or sample data (ZERO delay!)
+            const lsData = loadFromLocalStorage();
+            if (lsData && lsData.length > 0) {
+                allLetters = lsData;
+                storageMode = 'localStorage';
+            } else {
+                allLetters = [...SAMPLE_LETTERS];
+                storageMode = 'मेमोरी (तुरंत लोड)';
+            }
+            renderApp();
+
+            // Step 2: Upgrade to IndexedDB in background with strict 1.5s timeout
+            const db = await openIDBWithTimeout(1500);
+            if (db) {
+                idbInstance = db;
+                storageMode = 'IndexedDB (सुरक्षित)';
+                const idbData = await idbGetAll(db);
+                if (idbData && idbData.length > 0) {
+                    allLetters = idbData;
+                    saveToLocalStorage(allLetters);
+                } else {
+                    for (const s of allLetters) {
+                        await idbPut(db, s);
+                    }
+                }
+                renderApp();
+            }
+        }
+
+        /* ==========================================
+           3. UI RENDERING
+           ========================================== */
+        function renderApp() {
+            renderStats();
+            renderLetters();
+            const badge = document.getElementById('storage-engine-badge');
+            const bCount = document.getElementById('backup-count-text');
+            if (badge) badge.textContent = 'स्टोरेज: ' + storageMode;
+            if (bCount) bCount.textContent = allLetters.length + ' पत्र';
+        }
+
+        function renderStats() {
+            const total = allLetters.length;
+            const stateCount = allLetters.filter(l => (l.dept || '').includes('पटना')).length;
+            const distCount = allLetters.filter(l => (l.dept || '').includes('जिला') || (l.dept || '').includes('प्रखंड')).length;
+            const schoolCount = allLetters.filter(l => (l.dept || '').includes('विद्यालय')).length;
+
+            document.getElementById('stats-grid').innerHTML = `
+                <div class="stat-box"><div><div class="stat-label">कुल पत्र</div><div class="stat-val">${total}</div></div></div>
+                <div class="stat-box"><div><div class="stat-label">राज्य स्तर</div><div class="stat-val" style="color:#0369a1;">${stateCount}</div></div></div>
+                <div class="stat-box"><div><div class="stat-label">जिला/प्रखंड</div><div class="stat-val" style="color:#b45309;">${distCount}</div></div></div>
+                <div class="stat-box"><div><div class="stat-label">विद्यालय</div><div class="stat-val" style="color:#15803d;">${schoolCount}</div></div></div>
+            `;
+        }
+
+        function renderLetters() {
+            const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const deptFilter = document.getElementById('filter-dept').value;
+            const audFilter = document.getElementById('filter-audience').value;
+            const sortBy = document.getElementById('sort-by').value;
+
+            document.getElementById('clear-search-btn').style.display = query ? 'block' : 'none';
+            const hasFilter = !!(query || deptFilter || audFilter);
+            document.getElementById('reset-filters-btn').classList.toggle('hidden', !hasFilter);
+
+            let filtered = allLetters.filter(l => {
+                const matchQuery = !query || [l.letterNo, l.subject, l.dept, l.description, l.tags, l.audience]
+                    .some(f => (f || '').toLowerCase().includes(query));
+                const matchDept = !deptFilter || l.dept === deptFilter;
+                const matchAud = !audFilter || l.audience === audFilter;
+                return matchQuery && matchDept && matchAud;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === 'date-asc') return (a.date || '').localeCompare(b.date || '');
+                if (sortBy === 'num-asc') return (a.letterNo || '').localeCompare(b.letterNo || '');
+                return (b.date || '').localeCompare(a.date || '');
+            });
+
+            document.getElementById('result-count').textContent = `कुल ${filtered.length} पत्र`;
+            const grid = document.getElementById('letters-grid');
+            const empty = document.getElementById('empty-state');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(l => `
+                <article class="letter-card" onclick="openDetailModal('${escapeAttr(l.id)}')">
+                    <div class="card-top">
+                        <span class="badge">${escapeHtml(shortDept(l.dept))}</span>
+                        <span class="badge-date">${formatDateHindi(l.date)}</span>
+                    </div>
+                    <h3 class="letter-subject">${escapeHtml(l.subject)}</h3>
+                    <div class="letter-meta">
+                        <span class="meta-pill">पत्रांक: ${escapeHtml(l.letterNo)}</span>
+                        <span class="meta-pill">${escapeHtml(l.audience)}</span>
+                        ${l.file ? '<span class="badge badge-file">फ़ाइल संलग्न</span>' : ''}
+                    </div>
+                    ${l.description ? `<p class="letter-desc">${escapeHtml(l.description)}</p>` : ''}
+                </article>
+            `).join('');
+        }
+
+        function shortDept(dept) {
+            if (!dept) return 'अन्य';
+            if (dept.includes('पटना')) return 'राज्य शिक्षा विभाग';
+            if (dept.includes('जिला')) return 'DEO भागलपुर';
+            if (dept.includes('प्रखंड')) return 'BEO नाथनगर';
+            if (dept.includes('विद्यालय')) return 'विद्यालय स्तर';
+            return dept;
+        }
+
+        function formatDateHindi(iso) {
+            if (!iso) return '';
+            const parts = iso.split('-');
+            if (parts.length !== 3) return iso;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function escapeAttr(str) {
+            return String(str || '').replace(/'/g, "\\'");
+        }
+
+        /* ==========================================
+           4. NAVIGATION & FORM LOGIC
+           ========================================== */
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.add('active');
+
+            ['list', 'add', 'backup'].forEach(t => {
+                const mob = document.getElementById('mob-nav-' + t);
+                const desk = document.getElementById('desk-nav-' + t);
+                if (mob) mob.classList.toggle('active', t === tab);
+                if (desk) desk.classList.toggle('active', t === tab);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openAddForm(letter = null) {
+            const form = document.getElementById('letter-form');
+            form.reset();
+            removeSelectedFile();
+
+            if (letter) {
+                document.getElementById('form-title').textContent = 'पत्र संपादित करें';
+                document.getElementById('letter-id').value = letter.id;
+                document.getElementById('input-number').value = letter.letterNo || '';
+                document.getElementById('input-date').value = letter.date || '';
+                document.getElementById('input-dept').value = letter.dept || 'शिक्षा विभाग (पटना/राज्य स्तर)';
+                document.getElementById('input-subject').value = letter.subject || '';
+                document.getElementById('input-audience').value = letter.audience || 'सभी शिक्षक';
+                document.getElementById('input-tags').value = letter.tags || '';
+                document.getElementById('input-description').value = letter.description || '';
+                if (letter.file) {
+                    currentSelectedFile = letter.file;
+                    showFilePreview(letter.file);
+                }
+            } else {
+                document.getElementById('form-title').textContent = 'नया पत्र दर्ज करें';
+                document.getElementById('letter-id').value = '';
+                document.getElementById('input-date').value = new Date().toISOString().split('T')[0];
+            }
+            switchTab('add');
+        }
+
+        document.getElementById('letter-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const existingId = document.getElementById('letter-id').value;
+            const letter = {
+                id: existingId || ('patra-' + Date.now()),
+                letterNo: document.getElementById('input-number').value.trim(),
+                date: document.getElementById('input-date').value,
+                dept: document.getElementById('input-dept').value,
+                subject: document.getElementById('input-subject').value.trim(),
+                audience: document.getElementById('input-audience').value,
+                tags: document.getElementById('input-tags').value.trim(),
+                description: document.getElementById('input-description').value.trim(),
+                file: currentSelectedFile || null
+            };
+
+            const idx = allLetters.findIndex(l => l.id === letter.id);
+            if (idx >= 0) allLetters[idx] = letter;
+            else allLetters.unshift(letter);
+
+            await saveLetterToStore(letter);
+            renderApp();
+            switchTab('list');
+            showToast(existingId ? 'पत्र अपडेट हो गया!' : 'नया पत्र सुरक्षित कर दिया गया!', 'success');
+        });
+
+        /* ==========================================
+           5. FILE UPLOAD & ON-DEMAND OCR AUTO-FILL
+           ========================================== */
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                currentSelectedFile = {
+                    name: file.name,
+                    type: file.type,
+                    size: file.size,
+                    dataUrl: e.target.result
+                };
+                showFilePreview(currentSelectedFile);
+                showToast('फ़ाइल जुड़ गई! अब ऑटो-फिल OCR चल रहा है...', 'success');
+                runAutoFillOCR();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showFilePreview(fileObj) {
+            document.getElementById('file-preview-box').classList.remove('hidden');
+            document.getElementById('file-name-text').textContent = fileObj.name || 'दस्तावेज़';
+            const thumb = document.getElementById('file-thumb');
+            const pdfSvg = document.getElementById('file-pdf-svg');
+            if (fileObj.type && fileObj.type.startsWith('image/')) {
+                thumb.src = fileObj.dataUrl;
+                thumb.classList.remove('hidden');
+                pdfSvg.classList.add('hidden');
+            } else {
+                thumb.classList.add('hidden');
+                pdfSvg.classList.remove('hidden');
+            }
+        }
+
+        function removeSelectedFile() {
+            currentSelectedFile = null;
+            const inp = document.getElementById('input-file');
+            if (inp) inp.value = '';
+            document.getElementById('file-preview-box').classList.add('hidden');
+            document.getElementById('ocr-progress-wrap').classList.add('hidden');
+            document.getElementById('ocr-raw-details').classList.add('hidden');
+        }
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                if (document.querySelector(`script[src="${src}"]`)) return resolve();
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error('स्क्रिप्ट लोड नहीं हो सकी: ' + src));
+                document.head.appendChild(s);
+            });
+        }
+
+        function setOcrProgress(text, pct) {
+            document.getElementById('ocr-progress-wrap').classList.remove('hidden');
+            document.getElementById('ocr-status-text').textContent = text;
+            document.getElementById('ocr-pct-text').textContent = Math.round(pct) + '%';
+            document.getElementById('ocr-progress-bar').style.width = Math.round(pct) + '%';
+        }
+
+        async function runAutoFillOCR() {
+            if (!currentSelectedFile || !currentSelectedFile.dataUrl) {
+                showToast('कृपया पहले कोई PDF या फ़ोटो अपलोड करें।', 'error');
+                return;
+            }
+            try {
+                const isPdf = currentSelectedFile.type === 'application/pdf' || (currentSelectedFile.name || '').toLowerCase().endsWith('.pdf');
+                let text = '';
+
+                if (isPdf) {
+                    setOcrProgress('PDF रीडर लोड हो रहा है...', 10);
+                    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+                    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+                    const buf = await (await fetch(currentSelectedFile.dataUrl)).arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                    const page = await pdf.getPage(1);
+                    const content = await page.getTextContent();
+                    const embedded = content.items.map(i => i.str).join(' ').trim();
+
+                    if (embedded.length > 35) {
+                        text = embedded;
+                        setOcrProgress('PDF से टेक्स्ट निकल गया!', 95);
+                    } else {
+                        const vp = page.getViewport({ scale: 1.8 });
+                        const canvas = document.createElement('canvas');
+                        canvas.width = vp.width;
+                        canvas.height = vp.height;
+                        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+                        text = await runTesseract(canvas.toDataURL('image/png'));
+                    }
+                } else {
+                    text = await runTesseract(currentSelectedFile.dataUrl);
+                }
+
+                if (!text.trim()) {
+                    setOcrProgress('टेक्स्ट स्पष्ट नहीं मिला। कृपया मैनुअली भरें।', 100);
+                    return;
+                }
+
+                document.getElementById('ocr-raw-text').value = text;
+                document.getElementById('ocr-raw-details').classList.remove('hidden');
+                autoFillFields(text);
+                setOcrProgress('ऑटो-फिल पूरा! कृपया एक बार जाँच लें।', 100);
+                showToast('जानकारी फ़ॉर्म में भर दी गई है।', 'success');
+            } catch (err) {
+                setOcrProgress('OCR उपलब्ध नहीं (ऑफ़लाइन)। कृपया मैनुअली भरें।', 100);
+                showToast('OCR चलाने के लिए पहली बार इंटरनेट आवश्यक है।', 'error');
+            }
+        }
+
+        async function runTesseract(imgUrl) {
+            setOcrProgress('OCR इंजन लोड हो रहा है...', 15);
+            await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+            const worker = await Tesseract.createWorker('hin+eng', 1, {
+                logger: (m) => {
+                    if (m.status === 'recognizing text') {
+                        const p = Math.min(95, 25 + Math.round((m.progress || 0) * 70));
+                        setOcrProgress('हिंदी/अंग्रेज़ी OCR चल रहा है...', p);
+                    }
+                }
+            });
+            const res = await worker.recognize(imgUrl);
+            await worker.terminate();
+            return res.data.text || '';
+        }
+
+        function autoFillFields(raw) {
+            const pMatch = raw.match(/(?:पत्रांक|ज्ञापांक|मेमो\s*सं(?:ख्या)?|पत्र\s*सं(?:ख्या)?|Letter\s*No\.?|Memo\s*No\.?)\s*[:\-–—.]?\s*([A-Za-z0-9\/\-\.\u0900-\u097F]{2,25})/i);
+            if (pMatch && pMatch[1]) document.getElementById('input-number').value = pMatch[1].trim();
+
+            const dMatch = raw.match(/(?:दिनांक|Date)?\s*[:\-–—]?\s*(\d{1,2})\s*[\/\-\.]\s*(\d{1,2})\s*[\/\-\.]\s*(20\d{2})/i);
+            if (dMatch) {
+                const dd = dMatch[1].padStart(2, '0');
+                const mm = dMatch[2].padStart(2, '0');
+                document.getElementById('input-date').value = `${dMatch[3]}-${mm}-${dd}`;
+            }
+
+            const dept = document.getElementById('input-dept');
+            if (/निदेशक|अपर मुख्य सचिव|पटना|राज्य|बिहार सरकार/i.test(raw)) dept.value = 'शिक्षा विभाग (पटना/राज्य स्तर)';
+            else if (/जिला शिक्षा|DEO|DPO|भागलपुर/i.test(raw)) dept.value = 'जिला शिक्षा पदाधिकारी (भागलपुर)';
+            else if (/प्रखंड शिक्षा|BEO|नाथनगर/i.test(raw)) dept.value = 'प्रखंड शिक्षा पदाधिकारी (नाथनगर)';
+            else if (/गौराचौकी|विद्यालय/i.test(raw)) dept.value = 'उच्च माध्यमिक विद्यालय गौराचौकी';
+
+            const sMatch = raw.match(/(?:विषय|Subject)\s*[:\-–—.]?\s*([\s\S]{5,180}?)(?:\n\s*(?:महाशय|महोदय|प्रसंग|उपर्युक्त|उक्त|Sir)|$)/i);
+            if (sMatch && sMatch[1]) document.getElementById('input-subject').value = sMatch[1].replace(/\s+/g, ' ').trim();
+
+            const aud = document.getElementById('input-audience');
+            if (/प्रधानाचार्य|प्रधानाध्यापक/i.test(raw)) aud.value = 'प्रधानाचार्य';
+            else if (/छात्र|छात्रा/i.test(raw)) aud.value = 'छात्र-छात्राएँ';
+            else if (/अभिभावक/i.test(raw)) aud.value = 'अभिभावक';
+            else if (/लिपिक|कार्यालय/i.test(raw)) aud.value = 'कार्यालय/लिपिक';
+
+            if (!document.getElementById('input-description').value.trim()) {
+                document.getElementById('input-description').value = raw.replace(/\s+/g, ' ').trim().slice(0, 300);
+            }
+        }
+
+        /* ==========================================
+           6. DETAIL MODAL & DELETE
+           ========================================== */
+        function openDetailModal(id) {
+            const l = allLetters.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('modal-dept-badge').textContent = l.dept;
+
+            let fileHtml = '';
+            if (l.file && l.file.dataUrl) {
+                const isImg = l.file.type && l.file.type.startsWith('image/');
+                fileHtml = isImg
+                    ? `<div><img src="${l.file.dataUrl}" alt="पत्र" style="width:100%; max-height:260px; object-fit:contain; border-radius:12px; border:1px solid #e2e8f0;"><button type="button" class="btn btn-success" style="width:100%; margin-top:8px;" onclick="downloadAttachment('${escapeAttr(l.id)}')">फ़ोटो डाउनलोड करें</button></div>`
+                    : `<div style="background:#fef2f2; border:1px solid #fecaca; padding:12px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><strong style="font-size:13px;">${escapeHtml(l.file.name || 'patra.pdf')}</strong><button type="button" class="btn btn-sm btn-danger" onclick="downloadAttachment('${escapeAttr(l.id)}')">PDF डाउनलोड करें</button></div>`;
+            }
+
+            document.getElementById('modal-body').innerHTML = `
+                <h2 style="font-size:17px; font-weight:800; line-height:1.4;">${escapeHtml(l.subject)}</h2>
+                <div class="letter-meta">
+                    <span class="meta-pill">पत्रांक: ${escapeHtml(l.letterNo)}</span>
+                    <span class="meta-pill">दिनांक: ${formatDateHindi(l.date)}</span>
+                    <span class="meta-pill">${escapeHtml(l.audience)}</span>
+                </div>
+                ${l.tags ? `<div style="font-size:12.5px; color:#475569;"><strong>श्रेणी:</strong> ${escapeHtml(l.tags)}</div>` : ''}
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px; font-size:13.5px; white-space:pre-line;">
+                    ${escapeHtml(l.description || 'कोई अतिरिक्त विवरण दर्ज नहीं है।')}
+                </div>
+                ${fileHtml}
+            `;
+
+            document.getElementById('modal-edit-btn').onclick = () => { closeDetailModal(); openAddForm(l); };
+            document.getElementById('modal-delete-btn').onclick = () => {
+                letterToDeleteId = l.id;
+                document.getElementById('confirm-modal').classList.add('open');
+            };
+            document.getElementById('detail-modal').classList.add('open');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.remove('open');
+        }
+        function closeConfirmModal() {
+            letterToDeleteId = null;
+            document.getElementById('confirm-modal').classList.remove('open');
+        }
+
+        document.getElementById('confirm-delete-btn').onclick = async () => {
+            if (!letterToDeleteId) return;
+            allLetters = allLetters.filter(l => l.id !== letterToDeleteId);
+            await deleteLetterFromStore(letterToDeleteId);
+            renderApp();
+            closeConfirmModal();
+            closeDetailModal();
+            showToast('पत्र हटा दिया गया।', 'success');
+        };
+
+        function downloadAttachment(id) {
+            const l = allLetters.find(x => x.id === id);
+            if (!l || !l.file || !l.file.dataUrl) return;
+            const a = document.createElement('a');
+            a.href = l.file.dataUrl;
+            a.download = l.file.name || 'patra.pdf';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        /* ==========================================
+           7. BACKUP EXPORT & IMPORT
+           ========================================== */
+        async function exportFullBackup(useShare) {
+            if (allLetters.length === 0) {
+                showToast('बैकअप के लिए कोई पत्र उपलब्ध नहीं है।', 'error');
+                return;
+            }
+            const payload = JSON.stringify({
+                app: 'बिहार शिक्षा पत्र संग्रह',
+                exportedAt: new Date().toISOString(),
+                letters: allLetters
+            });
+            const fileName = `Bihar_Patra_Backup_${new Date().toISOString().split('T')[0]}.json`;
+            const blob = new Blob([payload], { type: 'application/json' });
+
+            if (useShare && navigator.canShare) {
+                try {
+                    const file = new File([blob], fileName, { type: 'application/json' });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({ title: 'बिहार शिक्षा पत्र संग्रह बैकअप', files: [file] });
+                        return;
+                    }
+                } catch (e) {}
+            }
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            showToast('बैकअप फ़ाइल डाउनलोड हो गई!', 'success');
+        }
+
+        function importFullBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const status = document.getElementById('import-status');
+            status.classList.remove('hidden');
+            status.textContent = 'बैकअप फ़ाइल पढ़ी जा रही है...';
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const list = Array.isArray(parsed) ? parsed : (parsed.letters || []);
+                    if (!list.length) throw new Error('खाली बैकअप');
+
+                    let count = 0;
+                    for (const item of list) {
+                        if (item && item.id && item.subject) {
+                            const idx = allLetters.findIndex(x => x.id === item.id);
+                            if (idx >= 0) allLetters[idx] = item;
+                            else allLetters.push(item);
+                            await saveLetterToStore(item);
+                            count++;
+                        }
+                    }
+                    renderApp();
+                    status.textContent = `सफलतापूर्वक ${count} पत्र जोड़ लिए गए!`;
+                    showToast(`${count} पत्र इम्पोर्ट हो गए!`, 'success');
+                } catch (err) {
+                    status.textContent = 'त्रुटि: कृपया सही .json बैकअप फ़ाइल चुनें।';
+                    showToast('बैकअप फ़ाइल अमान्य है।', 'error');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        /* ==========================================
+           8. SEARCH / FILTER EVENTS & TOAST
+           ========================================== */
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            renderLetters();
+        }
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-dept').value = '';
+            document.getElementById('filter-audience').value = '';
+            document.getElementById('sort-by').value = 'date-desc';
+            renderLetters();
+        }
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.className = 'toast ' + type;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 2800);
+        }
+
+        document.getElementById('search-input').addEventListener('input', renderLetters);
+        document.getElementById('filter-dept').addEventListener('change', renderLetters);
+        document.getElementById('filter-audience').addEventListener('change', renderLetters);
+        document.getElementById('sort-by').addEventListener('change', renderLetters);
+
+        // Start App Immediately!
+        initStorage();
+    </script>
+</body>
+</html>
